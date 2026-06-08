@@ -1,0 +1,142 @@
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a2e;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Calculator Container ===== */
+.calculator {
+  background-color: #16213e;
+  border-radius: 24px;
+  padding: 24px;
+  width: 320px;
+  border: 1px solid #0f3460;
+}
+
+/* ===== Display ===== */
+.display {
+  background-color: #0f3460;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* Small expression line (e.g. "8 + 2") */
+.expression {
+  font-size: 14px;
+  color: #a0aec0;
+  min-height: 20px;
+  word-break: break-all;
+}
+
+/* Main result number */
+.result {
+  font-size: 42px;
+  font-weight: 300;
+  color: #ffffff;
+  word-break: break-all;
+  transition: font-size 0.1s;
+}
+
+/* Shrink font if number gets long */
+.result.small {
+  font-size: 28px;
+}
+
+/* ===== Button Grid ===== */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ===== Base Button Style ===== */
+.btn {
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.93);
+}
+
+/* span two columns (for AC and 0) */
+.span-two {
+  grid-column: span 2;
+}
+
+/* ===== Number Buttons ===== */
+.btn-number {
+  background-color: #1a1a3e;
+  color: #e2e8f0;
+}
+
+.btn-number:hover {
+  background-color: #252550;
+}
+
+/* ===== Operator Buttons (+, -, ×, ÷, %) ===== */
+.btn-operator {
+  background-color: #0f3460;
+  color: #63b3ed;
+}
+
+.btn-operator:hover {
+  background-color: #1a4a7a;
+}
+
+/* Active/selected operator gets a highlight */
+.btn-operator.active {
+  background-color: #63b3ed;
+  color: #0f3460;
+}
+
+/* ===== Clear Button ===== */
+.btn-clear {
+  background-color: #2d3748;
+  color: #fc8181;
+}
+
+.btn-clear:hover {
+  background-color: #3a4a5c;
+}
+
+/* ===== Equals Button ===== */
+.btn-equals {
+  background-color: #63b3ed;
+  color: #0f3460;
+  font-size: 22px;
+}
+
+.btn-equals:hover {
+  background-color: #4299e1;
+}
+
+/* ===== Error state ===== */
+.result.error {
+  color: #fc8181;
+  font-size: 22px;
+}
